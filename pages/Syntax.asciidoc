@@ -3,6 +3,8 @@ Asciidoc Syntax
 
 https://atom.io/[Atom, Github editor for asciidoc, ..]
 
+https://atom.io/packages/asciidoc-preview[Install AsciiDoc Preview package]
+
 **Reference
 
 http://asciidoctor.org/docs/[AsciiDoc Document]
