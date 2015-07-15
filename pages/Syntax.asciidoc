@@ -1,1 +1,6 @@
-Welcome to the doc wiki!
+Rubies are red, +
+Topazes are blue.
+
+[%hardbreaks]
+Ruby is red.
+Java is black.
