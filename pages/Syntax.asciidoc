@@ -1,7 +1,7 @@
 Asciidoc Syntax
 
 
-https://atom.io/[Github editor for asciidoc, ..]
+https://atom.io/[Atom, Github editor for asciidoc, ..]
 
 **Reference
 
