@@ -1,9 +1,5 @@
 Asciidoc Syntax
 
-----
-video::video_file.mp4[]
-----
-
 
 
 
