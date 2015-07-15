@@ -1,2 +1,2 @@
  * link:Home.asciidoc[HOME]
- ** link:java/framework/JF.Service Provider Framework.asciidoc
+ ** link:https://github.com/horklim/doc/wiki/JF.Service-Provider-Framework[JF.Service Provider Framework.asciidoc]
