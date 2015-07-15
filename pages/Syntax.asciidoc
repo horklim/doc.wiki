@@ -6,4 +6,8 @@ Asciidoc Syntax
 
 
 
+:fedpkg: https://apps.fedoraproject.org/packages/asciidoc
+
+
+
 http://asciidoctor.org/docs/asciidoc-syntax-quick-reference/
