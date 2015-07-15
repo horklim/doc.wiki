@@ -42,8 +42,8 @@ public interface Salt {
 
 [NOTE]
 ====
-现在这个加碘是盐监局制定的一个规定，那么海盐厂商和内陆盐厂商分别有自己
-的加碘方式，他们对这个规定有自己不同的实现。
+现在这个加碘是盐监局制定的一个规定，那么海盐厂商和内陆盐厂商分别有自
+己的加碘方式，他们对这个规定有自己不同的实现。
 ====
 
 [source,java]
@@ -84,11 +84,8 @@ public class Baysalt implements Salt {
 [source,java]
 ----
 public interface  SaltProvider {
-
     Salt  getSalt();
 }
-
-
 
 /**
  *
@@ -110,9 +107,6 @@ public class BaysaltProvider implements SaltProvider {
         // 用太阳晒，把水份蒸发
         return new Baysalt();
     }
-
-
-
 }
 
 
@@ -136,9 +130,6 @@ public class InlandSaltProvider implements SaltProvider {
         //用挖掘机挖
         return new InlandSalt();
     }
-
-
-
 }
 ----
 
@@ -184,7 +175,6 @@ public class SaltManager {
                     "No SaltProvider registered with name:" + name);
         }
         return p.getSalt();
-
     }
 }
 ----
