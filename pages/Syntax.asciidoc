@@ -1,3 +1,10 @@
+= How to learn asciidoc
+Doc Writer <lnhao06@gmail.com>
+v1.0, 2015-07-15
+:toc:
+:imagesdir: /images
+:homepage: http://asciidoctor.org
+
 Asciidoc Editor
 
 https://atom.io/[Atom, Github editor for asciidoc, ..]
