@@ -2,11 +2,11 @@ Asciidoc Syntax
 
 
 
+https://github.com/asciidoctor[Asciidoctor @ *GitHub*]
 
 
 
 
-:fedpkg: https://apps.fedoraproject.org/packages/asciidoc
 
 
 
