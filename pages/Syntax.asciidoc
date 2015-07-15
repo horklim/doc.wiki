@@ -2,12 +2,12 @@ Asciidoc Syntax
 
 
 
-https://github.com/asciidoctor[Asciidoctor @ *GitHub*]
 
 
 
 
 
 
+http://asciidoctor.org/docs/asciidoc-writers-guide/[AsciiDoc Writer’s Guide]
 
-http://asciidoctor.org/docs/asciidoc-syntax-quick-reference/
+http://asciidoctor.org/docs/asciidoc-syntax-quick-reference/[AsciiDoc Syntax Quick Reference]
