@@ -144,7 +144,7 @@ public class InlandSaltProvider implements SaltProvider {
 
 [source.java]
 ----
-**
+/**
  *
  * @author <a href="mailto:amoszhou@foxmail.com">amos zhou</a>
  * @Function：盐监司
