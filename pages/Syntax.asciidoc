@@ -1,9 +1,10 @@
-Asciidoc Syntax
-
+Asciidoc Editor
 
 https://atom.io/[Atom, Github editor for asciidoc, ..]
 
-**Reference
+https://atom.io/packages/asciidoc-preview[Install AsciiDoc Preview package]
+
+Asciidoc Syntax
 
 http://asciidoctor.org/docs/[AsciiDoc Document]
 
