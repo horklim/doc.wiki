@@ -3,7 +3,7 @@ Asciidoc Syntax
 
 https://atom.io/[Atom, Github editor for asciidoc, ..]
 
-**Reference
+Reference
 
 http://asciidoctor.org/docs/[AsciiDoc Document]
 
