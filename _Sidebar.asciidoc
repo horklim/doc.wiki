@@ -1,4 +1,4 @@
- * link:Home.asciidoc[HOME]
+ * link:https://github.com/horklim/doc/wiki[HOME]
  * link:https://github.com/horklim/doc/wiki/Syntax[Syntax]
  * Framework
  ** link:https://github.com/horklim/doc/wiki/JF.Service-Provider-Framework[Service Provider Framework]
