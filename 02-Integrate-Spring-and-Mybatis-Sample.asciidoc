@@ -299,5 +299,5 @@ pom.xml
 
 == Reference:
 
-link::http://anirbanchowdhury.wordpress.com/2012/05/14/spring-mybatis-integration-part-1/[Using Spring 3 with Mybatis 3 Tutorial – part 1]
+http://anirbanchowdhury.wordpress.com/2012/05/14/spring-mybatis-integration-part-1[Using Spring 3 with Mybatis 3 Tutorial – part 1]
 
