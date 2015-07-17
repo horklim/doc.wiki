@@ -134,6 +134,7 @@ public class InlandSaltProvider implements SaltProvider {
 ----
 
 [source.java]
+.SaltManager
 ----
 /**
  *
