@@ -11,6 +11,8 @@ https://atom.io/[Atom, Github editor for asciidoc, ..]
 
 https://atom.io/packages/asciidoc-preview[Install AsciiDoc Preview package]
 
+https://atom.io/packages/git-plus[Atom  Git-Plus package Package]
+
 Asciidoc Syntax
 
 http://asciidoctor.org/docs/[AsciiDoc Document]

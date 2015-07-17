@@ -1,0 +1,225 @@
+= Spring 3 Tutorial 01. @MVC
+
+|{{:spring:springmvcdemoproject.png|}}|
+
+== Dynamic Web Project.
+
+|{{:spring:dynamicwebprojectwizard.png|}}|
+
+  Web Project Name : SpringMVCDemo
+
+== Source and Output Location.
+
+|{{:spring:defindesourceandoutput.png|}}|
+
+  Default output folder: WebRoot/WEB-INF/classes
+
+== Web Application Location**
+
+|{{:spring:createwebmodule.png|}}|
+
+  Content Directory : WebRoot
+
+== Integrate Web application with Spring **
+
+[IMPORTANT]
+----
+이 서블릿 매핑은 URL이 ''.action''으로 끝나는 모든 ''HTTP'' 요청을 스프링의 프론 트 컨트롤러인 ''DispatcherServlet''에 할당해 준다
+----
+
+
+[WARNING]
+----
+''ContextLoaderListener''와 ''DispatcherServlet''은 각각 ''WebApplicationContext'' 인스턴스를 생성하게 되는데, ''ContextLoaderListener''가 생성한 컨텍스트가 root컨텍스트가 되고, ''DispatcherServlet''이 생성한 인스턴스는 root컨텍스트를 부모로 사용하는 자식 컨텍스트가 된다.
+----
+
+[NOTE]
+----
+참고로...
+
+''ContextLoadListener''는  ''ContextConfigLocation''를 명시하지 않으면 ''/WEB-INF/applicationContext.xml''를 설정파일로 사용한다. 이때 설절파일이 존재하지 않으면 애러가 발생하니 주의해야 한다.
+----
+
+[source,xml,1]
+.web.xml
+----
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<web-app xmlns="http://java.sun.com/xml/ns/javaee"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
+                      http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" version="3.0"
+  metadata-complete="true">
+
+	<display-name>Spring Web MVC Application</display-name>
+
+	<servlet>
+		<servlet-name>mvc-dispatcher</servlet-name>
+		<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>mvc-dispatcher</servlet-name>
+		<url-pattern>*.action</url-pattern>
+	</servlet-mapping>
+
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>WEB-INF/mvc-dispatcher-servlet.xml</param-value>
+	</context-param>
+
+	<listener>
+		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+	</listener>
+
+</web-app>
+----
+
+
+
+== Spring Configuration
+
+[NOTE]
+----
+스프링 빈 스케너는 ''com.mkyong'' 패키지 아래에 있는 모든 클래스을 대상으로 필터를 적용해서 빈 등록한다.
+
+빈 스캐너에 내장된 디폴트 필터는 ''@Component'' 애노 테이션 또는 ''@Component'' 메타 애노테이션으로 가진 애노테이션이 ''@Controller, @Service, @Repostitory'')부여진 클래스를 선택하도록 되어 있다.
+----
+
+[IMPORTANT]
+----
+''mvc:annotation-driven'' 태그는 애노테이션 방식의 컨트롤러를 사용할 때 필요한 ''DispatcherServlet'' 전략빈을 자동으로 등록해준다. 또, 최신 ''@MVC'' 지원 기능을 제공하는 빈도 함께 등록하고 전략빈의 프로퍼티도 설정해준다. 라이브러리의 존재 여부를 파악해서 자동으로 관련 빈을 추가해주는 기능도 제공된다. 
+----
+
+[source,xml,10]
+.mvc-dispatcher-servlet.xml
+----
+<context:component-scan base-package="com.mkyong">
+	<context:exclude-filter type="annotation" 
+		expression="org.springframework.stereotype.Service" />
+</context:component-scan>
+
+<mvc:annotation-driven />
+</code>
+
+<code java 1|h HelloController.java>
+package com.mkyong.common.controller;
+
+@Controller
+public class HelloController {
+......
+}
+----
+
+
+[TIP]
+----
+''prefix''와 ''suffix''는 ''InternalresourceViewResolver''가 뷰 이름을 이용해 포워딩할때 앞뒤에 붙여주는 내용을 지정하는 것이다.
+----
+
+[source,xml,17]
+.mvc-dispatcher-servlet.xml
+----
+<bean
+	class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+	<property name="prefix">
+		<value>/WEB-INF/pages/</value>
+	</property>
+	<property name="suffix">
+		<value>.jsp</value>
+	</property>
+</bean>
+----
+
+http://entireboy.egloos.com/4643335[@Autowired와 <context:component-scan>, <context:annotation-config>] 
+
+
+
+== JSP View
+
+A JSP page to display the value.
+
+<code jsp 1|h hello.jsp>
+[source,jsp,1]
+.hello.jsp
+----
+<html>
+<body>
+	<h1>Message : ${message}</h1>	
+</body>
+</html>
+----
+
+
+
+== Controller & Mapping
+
+[WARNING]
+----
+스프링 은 타입 레벨과 메소드 레벨에 붙은 ''@RequestMapping''의 정보를 결합 하여 최종 매핑정 보를 생성한다. 
+----
+
+
+[source,java,1]
+.HelloController
+----
+package com.mkyong.common.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.ModelMap;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+
+@Controller
+@RequestMapping("/welcome")
+public class HelloController {
+
+	@RequestMapping(value="/hello.action",method = RequestMethod.GET)
+	public String printWelcome(ModelMap model) {
+		model.addAttribute("message", "Spring 3 MVC Hello World");
+		return "hello";
+	}
+	
+}
+----
+
+
+== Add Context to Tomcat Server.xml(Host Tag)
+
+[source,xml.141]
+.server.xml
+----
+<Context path="/SpringMVCDemo" reloadable="true" docBase="D:\Samlip\workspace\SpringMVCDemo\WebRoot" 
+workDir="D:\Samlip\workspace\SpringMVCDemo\work" />
+----
+
+
+**9. Return UTF-8 AJax String
+
+[source,java]
+----
+@RequestMapping(value = "/rest/create/document", produces = "text/plain;charset=UTF-8")
+@ResponseBody
+----
+
+
+== Controller Exception Handler
+
+[source,java]
+----
+@ExceptionHandler(Exception.class)
+public String handleException(Exception e)
+{
+	log.debug(StringUtil.getExceptionTrace(e));
+    return "common/exception";
+}
+----
+
+
+== Reference: 
+
+http://www.mkyong.com/spring3/spring-3-mvc-hello-world-example/[Spring 3 MVC hello world example]
+
+http://ericxiong.iteye.com/blog/1009030[关于spring 3.0.5的<mvc:resources> 标签的使用]
+
+http://charlie.cu.cc/2012/08/spring-mvc-ajax-request-with-utf-8-support/[Spring MVC ajax request with UTF 8 support]
