@@ -145,8 +145,6 @@ public interface MemberGwDao {
 }
 ----
 
-
-<code xml 1|h MemberMapper.xml>
 [source,xml,1]
 .MemberMapper.xml
 ----
