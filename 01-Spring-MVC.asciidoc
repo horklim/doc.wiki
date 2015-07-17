@@ -2,23 +2,22 @@
 
 image::https://github.com/horklim/doc/wiki/media/spring/springtransaction.png[Spring MVC Demo Project]
 
-
-
 == Dynamic Web Project.
 
-|{{:spring:dynamicwebprojectwizard.png|}}|
+
+image::https://github.com/horklim/doc/wiki/media/spring/dynamicwebprojectwizard.png[dynamicwebprojectwizard]
 
   Web Project Name : SpringMVCDemo
 
 == Source and Output Location.
 
-|{{:spring:defindesourceandoutput.png|}}|
+image::https://github.com/horklim/doc/wiki/media/spring/defindesourceandoutput.png[defindesourceandoutput]
 
   Default output folder: WebRoot/WEB-INF/classes
 
 == Web Application Location**
 
-|{{:spring:createwebmodule.png|}}|
+image::https://github.com/horklim/doc/wiki/media/spring/createwebmodule.png[createwebmodule]
 
   Content Directory : WebRoot
 
