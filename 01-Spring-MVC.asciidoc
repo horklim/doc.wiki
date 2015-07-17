@@ -2,8 +2,7 @@
 
 image::https://github.com/horklim/doc/wiki/media/spring/springtransaction.png[Spring MVC Demo Project]
 
-== Dynamic Web Project.
-
+=== Dynamic Web Project.
 
 image::https://github.com/horklim/doc/wiki/media/spring/dynamicwebprojectwizard.png[dynamicwebprojectwizard]
 
@@ -23,16 +22,19 @@ image::https://github.com/horklim/doc/wiki/media/spring/createwebmodule.png[crea
 
 == Integrate Web application with Spring **
 
-IMPORTANT: 이 서블릿 매핑은 URL이 ''.action''으로 끝나는 모든 ''HTTP'' 요청을 스프링의 프론 트 컨트롤러인 ''DispatcherServlet''에 할당해 준다
+----
+이 서블릿 매핑은 URL이 ''.action''으로 끝나는 모든 ''HTTP'' 요청을 스프링의 프론 트 컨트롤러인 ''DispatcherServlet''에 할당해 준다
+----
 
-WARNING: ''ContextLoaderListener''와 ''DispatcherServlet''은 각각 ''WebApplicationContext'' 인스턴스를 생성하게 되는데, ''ContextLoaderListener''가 생성한 컨텍스트가 root컨텍스트가 되고, ''DispatcherServlet''이 생성한 인스턴스는 root컨텍스트를 부모로 사용하는 자식 컨텍스트가 된다.
+----
+''ContextLoaderListener''와 ''DispatcherServlet''은 각각 ''WebApplicationContext'' 인스턴스를 생성하게 되는데, ''ContextLoaderListener''가 생성한 컨텍스트가 root컨텍스트가 되고, ''DispatcherServlet''이 생성한 인스턴스는 root컨텍스트를 부모로 사용하는 자식 컨텍스트가 된다.
+----
 
-.AsciiDoc history
-****
+----
 참고로...
 
 ''ContextLoadListener''는  ''ContextConfigLocation''를 명시하지 않으면 ''/WEB-INF/applicationContext.xml''를 설정파일로 사용한다. 이때 설절파일이 존재하지 않으면 애러가 발생하니 주의해야 한다.
-****
+----
 
 [source,xml,1]
 .web.xml
@@ -73,14 +75,12 @@ WARNING: ''ContextLoaderListener''와 ''DispatcherServlet''은 각각 ''WebAppli
 
 == Spring Configuration
 
-[NOTE]
 ----
 스프링 빈 스케너는 ''com.mkyong'' 패키지 아래에 있는 모든 클래스을 대상으로 필터를 적용해서 빈 등록한다.
 
 빈 스캐너에 내장된 디폴트 필터는 ''@Component'' 애노 테이션 또는 ''@Component'' 메타 애노테이션으로 가진 애노테이션이 ''@Controller, @Service, @Repostitory'')부여진 클래스를 선택하도록 되어 있다.
 ----
 
-[IMPORTANT]
 ----
 ''mvc:annotation-driven'' 태그는 애노테이션 방식의 컨트롤러를 사용할 때 필요한 ''DispatcherServlet'' 전략빈을 자동으로 등록해준다. 또, 최신 ''@MVC'' 지원 기능을 제공하는 빈도 함께 등록하고 전략빈의 프로퍼티도 설정해준다. 라이브러리의 존재 여부를 파악해서 자동으로 관련 빈을 추가해주는 기능도 제공된다. 
 ----
@@ -107,8 +107,6 @@ public class HelloController {
 }
 ----
 
-
-[TIP]
 ----
 ''prefix''와 ''suffix''는 ''InternalresourceViewResolver''가 뷰 이름을 이용해 포워딩할때 앞뒤에 붙여주는 내용을 지정하는 것이다.
 ----
@@ -190,7 +188,7 @@ workDir="D:\Samlip\workspace\SpringMVCDemo\work" />
 ----
 
 
-**9. Return UTF-8 AJax String
+== Return UTF-8 AJax String
 
 [source,java]
 ----
