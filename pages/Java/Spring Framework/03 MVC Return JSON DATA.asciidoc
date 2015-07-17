@@ -1,0 +1,139 @@
+image::https://github.com/horklim/doc/wiki/media/spring/spring3mvcwithjson.png[spring3mvcwithjson]
+
+  Need Library : jackson
+
+== 1. Model 
+
+  A simple POJO, later convert this object into JSON output.
+
+<code java 1|h Shop.java>
+package com.mkyong.common.model;
+
+public class Shop {
+	private String name;
+	private String staffName[];
+
+	public String getName() {
+		return name;
+	}
+
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	public String[] getStaffName() {
+		return staffName;
+	}
+
+	public void setStaffName(String[] staffName) {
+		this.staffName = staffName;
+	}
+}
+</code>
+
+=== 2. Controller
+
+Add “@ResponseBody” in the return value, no much detail in the [[http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/web/bind/annotation/ResponseBody.html|Spring documentation]].
+
+As i know, when Spring see
+
+  Jackson library existed on classpath
+  “mvc:annotation-driven” is enabled
+  Return method annotated with @ResponseBody
+
+It will handle the JSON conversion automatically.
+
+<code java 1|h JSONController.java>
+package com.mkyong.common.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
+
+import com.mkyong.common.model.Shop;
+
+@Controller
+@RequestMapping("/kfc/brands")
+public class JSONController {
+ 
+	@RequestMapping(value="{name}", method = RequestMethod.GET)
+	public @ResponseBody Shop getShopInJSON(@PathVariable String name) {
+ 
+		Shop shop = new Shop();
+		shop.setName(name);
+		shop.setStaffName(new String[]{"mkyong1", "mkyong2"});
+ 
+		return shop;
+	}
+}
+</code>
+
+=== 3. mvc:annotation-driven
+
+  Enable “mvc:annotation-driven” in your Spring configuration XML file.
+
+<code xml 1|h mvc-dispatcher-servlet.xml>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
+        http://www.springframework.org/schema/context 
+        http://www.springframework.org/schema/context/spring-context-3.0.xsd
+        http://www.springframework.org/schema/mvc
+        http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
+
+	<context:component-scan base-package="com.mkyong.common.controller" />
+
+	<mvc:annotation-driven />
+
+</beans>
+</code>
+
+=== 4. Web Application Configuration
+
+<code xml 1|h web.xml>
+<web-app id="WebApp_ID" version="2.4"
+	xmlns="http://java.sun.com/xml/ns/j2ee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee 
+	http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd">
+
+	<display-name>Spring Web MVC Application</display-name>
+
+	<servlet>
+		<servlet-name>mvc-dispatcher</servlet-name>
+		<servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+
+	<servlet-mapping>
+		<servlet-name>mvc-dispatcher</servlet-name>
+		<url-pattern>/*</url-pattern>
+	</servlet-mapping>
+
+	<context-param>
+		<param-name>contextConfigLocation</param-name>
+		<param-value>/WEB-INF/mvc-dispatcher-servlet.xml</param-value>
+	</context-param>
+
+	<listener>
+		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+	</listener>
+
+</web-app>
+</code>
+
+=== 5. Demo
+
+  http://localhost:8080/Spring3MVC/kfc/brands/kfc-kampar
+
+  {"name":"kfc-kampar","staffName":["mkyong1","mkyong2"]}
+
+Reference: 
+
+http://www.mkyong.com/spring-mvc/spring-3-mvc-and-json-example/[Spring 3 MVC and JSON example]
+
+http://stackoverflow.com/questions/3616359/who-sets-response-content-type-in-spring-mvc-responsebody[Who sets response content-type in Spring MVC (@ResponseBody)]
