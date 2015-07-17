@@ -94,9 +94,11 @@ WARNING: ''ContextLoaderListener''와 ''DispatcherServlet''은 각각 ''WebAppli
 </context:component-scan>
 
 <mvc:annotation-driven />
-</code>
+----
 
-<code java 1|h HelloController.java>
+[source,java,1]
+.HelloController.java
+----
 package com.mkyong.common.controller;
 
 @Controller
