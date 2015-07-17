@@ -4,3 +4,4 @@
  ** link:https://github.com/horklim/doc/wiki/JF.Service-Provider-Framework[Service Provider Framework]
  * Spring
  ** link:https://github.com/horklim/doc/wiki/01-Spring-MVC[Spring MVC]
+ ** link:https://github.com/horklim/doc/wiki/02-Integrate-Spring-and-Mybatis-Sample[Integrate Spring and Mybatis]
