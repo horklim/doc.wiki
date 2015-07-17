@@ -1,8 +1,5 @@
-﻿= Spring 3 Tutorial 02. Integrate Spring and Mybatis Sample
 
-|{{:spring:springtransaction.png|}} 
-
-{{:spring:springtransaction.rar|}}|
+image::https://github.com/horklim/doc/wiki/media/spring/springtransaction.png[springtransaction]
 
 == 0. Required Library
 
