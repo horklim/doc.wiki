@@ -1,12 +1,17 @@
+= MVC Return JSON DATA
+
+== 1. Model
+
 image::https://github.com/horklim/doc/wiki/media/spring/spring3mvcwithjson.png[spring3mvcwithjson]
 
-  Need Library : jackson
+Need Library : jackson
 
-== 1. Model 
 
   A simple POJO, later convert this object into JSON output.
 
-<code java 1|h Shop.java>
+[source,java,1]
+.Shop.java
+----
 package com.mkyong.common.model;
 
 public class Shop {
@@ -29,11 +34,12 @@ public class Shop {
 		this.staffName = staffName;
 	}
 }
-</code>
+----
 
 === 2. Controller
 
-Add “@ResponseBody” in the return value, no much detail in the [[http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/web/bind/annotation/ResponseBody.html|Spring documentation]].
+Add “@ResponseBody” in the return value, no much detail in the
+http://static.springsource.org/spring/docs/3.0.x/javadoc-api/org/springframework/web/bind/annotation/ResponseBody.html[Spring documentation].
 
 As i know, when Spring see
 
@@ -44,6 +50,9 @@ As i know, when Spring see
 It will handle the JSON conversion automatically.
 
 <code java 1|h JSONController.java>
+[source,java,1]
+.JSONController.java
+----
 package com.mkyong.common.controller;
 
 import org.springframework.stereotype.Controller;
@@ -57,31 +66,33 @@ import com.mkyong.common.model.Shop;
 @Controller
 @RequestMapping("/kfc/brands")
 public class JSONController {
- 
+
 	@RequestMapping(value="{name}", method = RequestMethod.GET)
 	public @ResponseBody Shop getShopInJSON(@PathVariable String name) {
- 
+
 		Shop shop = new Shop();
 		shop.setName(name);
 		shop.setStaffName(new String[]{"mkyong1", "mkyong2"});
- 
+
 		return shop;
 	}
 }
-</code>
+----
 
 === 3. mvc:annotation-driven
 
   Enable “mvc:annotation-driven” in your Spring configuration XML file.
 
-<code xml 1|h mvc-dispatcher-servlet.xml>
+[source,xml,1]
+.mvc-dispatcher-servlet.xml
+----
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:context="http://www.springframework.org/schema/context"
 	xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="
-        http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans
         http://www.springframework.org/schema/beans/spring-beans-3.0.xsd
-        http://www.springframework.org/schema/context 
+        http://www.springframework.org/schema/context
         http://www.springframework.org/schema/context/spring-context-3.0.xsd
         http://www.springframework.org/schema/mvc
         http://www.springframework.org/schema/mvc/spring-mvc-3.0.xsd">
@@ -91,14 +102,16 @@ public class JSONController {
 	<mvc:annotation-driven />
 
 </beans>
-</code>
+----
 
 === 4. Web Application Configuration
 
-<code xml 1|h web.xml>
+[source,xml,1]
+.web.xml
+----
 <web-app id="WebApp_ID" version="2.4"
 	xmlns="http://java.sun.com/xml/ns/j2ee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-	xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee 
+	xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee
 	http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd">
 
 	<display-name>Spring Web MVC Application</display-name>
@@ -124,7 +137,7 @@ public class JSONController {
 	</listener>
 
 </web-app>
-</code>
+----
 
 === 5. Demo
 
@@ -132,7 +145,7 @@ public class JSONController {
 
   {"name":"kfc-kampar","staffName":["mkyong1","mkyong2"]}
 
-Reference: 
+Reference:
 
 http://www.mkyong.com/spring-mvc/spring-3-mvc-and-json-example/[Spring 3 MVC and JSON example]
 
