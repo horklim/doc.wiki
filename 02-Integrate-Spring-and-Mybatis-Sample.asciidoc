@@ -1,4 +1,4 @@
-﻿= Spring 3 Tutorial 02. Integrate Spring and Mybatis Sample ======
+﻿= Spring 3 Tutorial 02. Integrate Spring and Mybatis Sample
 
 |{{:spring:springtransaction.png|}} 
 
@@ -299,5 +299,5 @@ pom.xml
 
 == Reference:
 
-http://anirbanchowdhury.wordpress.com/2012/05/14/spring-mybatis-integration-part-1/[Using Spring 3 with Mybatis 3 Tutorial – part 1]
+link:http://anirbanchowdhury.wordpress.com/2012/05/14/spring-mybatis-integration-part-1/[Using Spring 3 with Mybatis 3 Tutorial – part 1]
 
