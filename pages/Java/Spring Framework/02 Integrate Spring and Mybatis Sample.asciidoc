@@ -1,0 +1,306 @@
+﻿= Spring 3 Tutorial 02. Integrate Spring and Mybatis Sample ======
+
+|{{:spring:springtransaction.png|}} 
+
+{{:spring:springtransaction.rar|}}|
+
+== 0. Required Library
+
+  * http://code.google.com/p/mybatis/downloads/list?can=3&q=Product%3DSpring[MyBatis Spring Integration ]
+  * http://commons.apache.org/logging/download_logging.cgi[Commons Logging]
+  * http://logging.apache.org/log4j/1.2/download.html[Log4j]
+  * http://commons.apache.org/dbcp/download_dbcp.cgi[Database Connection Pools]
+  * http://commons.apache.org/pool/download_pool.cgi[Common Pool]
+  * http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html[Oracle JDBC Driver]
+  * http://dev.mysql.com/downloads/connector/j/[MySql Connector/J]
+  * http://code.google.com/p/mybatis/downloads/list?can=3&q=Product%3DMyBatis[Mybatis Core Framework]
+  * http://www.springsource.org/spring-community-download[Spring Framework]
+  * http://ebr.springsource.com/repository/app/bundle/version/detail?name=com.springsource.org.aopalliance&version=1.0.0[AOP Alliance]
+  * http://ebr.springsource.com/repository/app/bundle/version/detail?name=com.springsource.org.aspectj.weaver&version=1.6.3.RELEASE[AspectJ Weaver]
+  * http://sourceforge.net/projects/cglib/files/[CGLIB]
+
+
+== 1. Spring Configuration
+
+[source,java]
+.mvc-servlet.xml
+----
+<bean id="log4jlog"
+	class="org.springframework.beans.factory.config.MethodInvokingFactoryBean">
+	<property name="targetClass">
+		<value>org.apache.ibatis.logging.LogFactory</value>
+	</property>
+	<property name="targetMethod">
+		<value>useLog4JLogging</value>
+	</property>
+</bean>
+----
+
+== 2. Data Source Configuration
+
+[source,xml]
+.data-source-servlet.xml
+----
+<bean id="dataSource" class="org.apache.commons.dbcp.BasicDataSource"
+	destroy-method="close">
+	<!-- Connection Info -->
+	<!-- 
+	<property name="driverClassName" value="oracle.jdbc.driver.OracleDriver" />
+	<property name="url" value="jdbc:oracle:thin:@alfresco.aspn.co.kr:1521:ALF" />
+	<property name="username" value="fiwp" />
+	<property name="password" value="fiwp" />
+	-->
+	<property name="driverClassName" value="com.mysql.jdbc.Driver" />
+	<property name="url" value="jdbc:mysql://localhost/fuw" />
+	<property name="username" value="root" />
+	<property name="password" value="123456" />
+
+	<!-- Connection Pooling DBCP -->
+	<property name="initialSize" value="5" />
+	<property name="maxActive" value="100" />
+	<property name="maxIdle" value="30" />
+	<property name="maxWait" value="1000" />
+	<property name="poolPreparedStatements" value="true" />
+	<property name="defaultAutoCommit" value="false" />
+</bean>
+----
+
+  이제 아이디가 Service로 끝나는 모든 빈에 transactionAdvice빈의 추가기능이 적용될것이다. 
+
+[source,xml]
+.data-source-servlet.xml
+----
+<context:component-scan base-package="com.fuw.*.service" />
+
+<bean id="transactionManager"
+	class="org.springframework.jdbc.datasource.DataSourceTransactionManager">
+	<property name="dataSource" ref="dataSource" />
+</bean>
+
+<aop:config>
+	<aop:advisor advice-ref="transactionAdvice" pointcut="bean(*Service)"/>
+</aop:config>
+
+<tx:advice id="transactionAdvice" transaction-manager="transactionManager">
+	<tx:attributes>
+		<tx:method name="select*" propagation="REQUIRED" read-only="true"/>
+		<tx:method name="*Process*" propagation="REQUIRED"/>
+	</tx:attributes>
+</tx:advice>
+----
+
+[source,xml]
+.data-source-servlet.xml
+----
+<bean id="sqlSessionFactory" class="org.mybatis.spring.SqlSessionFactoryBean">
+	<property name="dataSource" ref="dataSource" />
+	<property name="configLocation" value="WEB-INF/mybatis-conf/mybatis-conf.xml"></property>
+</bean>
+
+<bean class="org.mybatis.spring.mapper.MapperScannerConfigurer">
+    <property name="basePackage" value="com.fiwp.*.dao" />
+</bean>
+----
+
+== 3. Mabitis Configuration
+
+Set database connection parameter.
+
+[source,xml]
+.mybatis-conf.xml
+----
+<?xml version="1.0" encoding="UTF-8" ?>  
+    <!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN"  
+    "http://mybatis.org/dtd/mybatis-3-config.dtd">
+
+<configuration>
+	<settings>
+		<setting name="cacheEnabled" value="true" />
+		<setting name="lazyLoadingEnabled" value="true" />
+		<setting name="aggressiveLazyLoading" value="false" />
+		<setting name="multipleResultSetsEnabled" value="true" />
+		<setting name="useColumnLabel" value="true" />
+		<setting name="autoMappingBehavior" value="FULL" />
+		<setting name="defaultExecutorType" value="BATCH" />
+		<setting name="defaultStatementTimeout" value="25000" />
+	</settings>
+</configuration>  
+
+----
+
+  Mybatis config 파일에서 MemberGwDaoMapper파일을 지정한다.
+
+== 4. Mapper class and xml
+
+[source,java,1]
+----
+package com.fiwp.membergw.dao;
+
+import java.util.List;
+
+import com.fiwp.membergw.pojo.MemberGw;
+
+public interface MemberGwDao {
+	public List<MemberGw> selectAll();
+}
+----
+
+
+<code xml 1|h MemberMapper.xml>
+[source,xml,1]
+.MemberMapper.xml
+----
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.fiwp.membergw.dao.MemberGwDao">
+    <select id="selectAll" resultType="com.fiwp.membergw.pojo.MemberGw">
+        select * from member_gw
+    </select>
+</mapper>
+----
+
+== 5. Service
+
+[source,java,1]
+.MemberGwService
+----
+package com.fiwp.membergw.service;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.fiwp.membergw.dao.MemberGwDao;
+import com.fiwp.membergw.pojo.MemberGw;
+
+@Service
+public class MemberGwService {
+
+	@Autowired
+	MemberGwDao memberGwDao = null;
+
+	public List<MemberGw> selectAll(){
+		return memberGwDao.selectAll();
+	}
+}
+----
+
+== 6. Spring Mybatis pom.xml
+
+[source,xml,1]
+pom.xml
+----
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+                            http://maven.apache.org/maven-v4_0_0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.uengine</groupId>
+	<artifactId>login</artifactId>
+	<packaging>war</packaging>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>login Maven Webapp</name>
+	<url>http://maven.apache.org</url>
+	<dependencies>
+		<dependency>
+			<groupId>javax.servlet</groupId>
+			<artifactId>servlet-api</artifactId>
+			<version>3.0-alpha-1</version>
+			<scope>provided</scope>
+		</dependency>
+		<dependency>
+			<groupId>org.mybatis</groupId>
+			<artifactId>mybatis</artifactId>
+			<version>3.2.3</version>
+		</dependency>
+		<dependency>
+			<groupId>org.mybatis</groupId>
+			<artifactId>mybatis-spring</artifactId>
+			<version>1.2.2</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-webmvc</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-core</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-jdbc</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-tx</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-context</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-asm</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework</groupId>
+			<artifactId>spring-expression</artifactId>
+			<version>3.1.4.RELEASE</version>
+		</dependency>
+
+		<dependency>
+			<groupId>mysql</groupId>
+			<artifactId>mysql-connector-java</artifactId>
+			<version>5.1.32</version>
+		</dependency>
+		<dependency>
+			<groupId>commons-dbcp</groupId>
+			<artifactId>commons-dbcp</artifactId>
+			<version>1.4</version>
+		</dependency>
+
+		<dependency>
+			<groupId>commons-logging</groupId>
+			<artifactId>commons-logging</artifactId>
+			<version>1.0.4</version>
+		</dependency>
+		<dependency>
+			<groupId>cglib</groupId>
+			<artifactId>cglib</artifactId>
+			<version>2.2.2</version>
+		</dependency>
+		<dependency>
+			<groupId>org.aspectj</groupId>
+			<artifactId>aspectjweaver</artifactId>
+			<version>1.7.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.codehaus.jackson</groupId>
+			<artifactId>jackson-mapper-asl</artifactId>
+			<version>1.7.1</version>
+		</dependency>
+		<dependency>
+			<groupId>log4j</groupId>
+			<artifactId>log4j</artifactId>
+			<version>1.2.17</version>
+		</dependency>
+	</dependencies>
+	<build>
+		<finalName>login</finalName>
+	</build>
+</project>
+
+----
+
+== Reference:
+
+http://anirbanchowdhury.wordpress.com/2012/05/14/spring-mybatis-integration-part-1/[Using Spring 3 with Mybatis 3 Tutorial – part 1]
+
