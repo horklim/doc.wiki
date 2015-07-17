@@ -1,6 +1,6 @@
 = Spring 3 Tutorial 01. @MVC
 
-image::spring/springmvcdemoproject.png
+image::spring/springmvcdemoproject.png[Spring MVC Demo Project]
 
 
 == Dynamic Web Project.
