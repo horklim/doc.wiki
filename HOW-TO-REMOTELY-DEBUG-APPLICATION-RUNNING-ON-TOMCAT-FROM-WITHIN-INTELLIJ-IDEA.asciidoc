@@ -1,13 +1,4 @@
-                            
-
-= http://blog.trifork.com/2014/07/14/how-to-remotely-debug-application-running-on-tomcat-from-within-intellij-idea/[How to Remotely Debug Application Running on Tomcat From Within Intellij IDEA]
-
-                            	<small>July 14th, 2014 by http://blog.trifork.com/author/dadepoa/[Dadepo Aderemi]  
-</small>
-                                <small class="edit">
-									 |
-
-                                 </small>
+= How to Remotely Debug Application Running on Tomcat From Within Intellij IDEA
 
 image::http://blog.trifork.com/wp-content/uploads/2014/08/intellijidea.jpg[Intellij Idea]
 This post would look into how to tackle and debug issues in scenarios where they only occur in production (or other remote environment) but not in development environment. As anybody who has been in this kind of situation would acknowledge, trying to pinpoint the cause of these kind of “issues” might quickly end up being a practice at taking shots in the dark: a very time-consuming and inefficient process.
